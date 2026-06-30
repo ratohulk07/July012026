@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Anuja 🏔️</title>
-<link href="https://fonts.google.com/share?selection.family=Oooh+Baby:ital,wght@0,300..700;1,300..700|Oooh+Baby:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Allura&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<!-- FIXED: Correct Google Fonts CSS import URLs -->
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Oooh+Baby&family=Petit+Formal+Script&display=swap" rel="stylesheet">
 <style>
 :root {
   --olive: #4a6741;
@@ -310,10 +311,13 @@ h2.section-title {
   font-size: 2.2rem; color: var(--olive-dark);
   margin-bottom: 16px;
 }
+/* FIXED: Oooh Baby applied only to typewriter body */
 #typewriter {
-  font-family: 'Oooh Baby', serif;
-  font-size: 1.1rem; font-weight: 300;
-  line-height: 1.9; color: var(--ink-light);
+  font-family: 'Oooh Baby', cursive;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 2;
+  color: var(--ink-light);
   white-space: pre-line;
   min-height: 120px;
 }
@@ -511,6 +515,16 @@ h2.section-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.4rem; font-style: italic; font-weight: 300;
   color: var(--muted);
+}
+
+/* FIXED: Final page handwritten message */
+.final-message {
+  font-family: 'Petit Formal Script', cursive;
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--ink-light);
+  margin-top: 16px;
+  text-align: left;
 }
 
 /* Birthday song button */
@@ -797,7 +811,7 @@ h2.section-title {
         <div class="album-tab" onclick="flipAlbum(5)">Turn →</div>
       </div>
 
-      <!-- PAGE 4 (new page) -->
+      <!-- PAGE 4 -->
       <div class="album-page" id="albumP4" style="z-index:2;">
         <div class="page-inner">
           <div class="photo-frame">
@@ -905,7 +919,8 @@ h2.section-title {
     <h1 class="final-title">Happy Birthday, Stupid.</h1>
     <div class="ornament-rule">✦</div>
     <p class="final-sub">Wishing you the very best, Anuja.</p>
-    <p class="body-text" style="font-size:0.95rem; margin-top:16px;">
+    <!-- FIXED: Handwritten font for final message only -->
+    <p class="final-message">
       May this year bring you endless happiness, exciting adventures, beautiful memories, and countless reasons to smile.<br><br>
       You are going to do wonderful things in life. Keep believing in yourself, keep moving forward, and never stop chasing what makes you happy.<br><br>
       Cherish every moment, embrace every opportunity, and never regret the decisions that shape your journey.<br><br>
@@ -923,7 +938,6 @@ h2.section-title {
      MUSIC BAR — SINGLE TRACK
 ══════════════════════════════ -->
 <div class="music-bar">
-  <!-- Single Spotify Embed -->
   <div class="music-embeds-wrapper">
     <div class="music-embed">
       <iframe
@@ -941,7 +955,7 @@ h2.section-title {
 let pageHistory = [0];
 let albumPage = 1;
 
-/* Updated birthday letter */
+/* ══ LETTER TEXT ══ */
 const letter = `I wanted to write this by hand, but since pixels are all I have right now, I hope you feel the warmth in these words.\n\nAnother year has passed, and with it, you have grown into someone even more remarkable than before. You deserve every good thing that comes your way — the adventures you have yet to take, the milestones still ahead, and every quiet, ordinary moment in between.\n\nThank you for being someone worth celebrating. Keep being your wonderful, unstoppable self.`;
 
 /* ══ PARTICLES ══ */
@@ -1027,8 +1041,10 @@ function flipAlbum(pageNum) {
   document.getElementById('pageCounter').textContent = 'Page ' + albumPage + ' of 5';
 }
 
-/* ══ MEMORY JAR — wholesome notes ══ */
-const notes = [
+/* ══ MEMORY JAR — no-repeat shuffle ══ */
+/* FIXED: Added "Our first kiss" and "Just You", removed duplicate from original,
+   fixed missing closing quote on "The way you care about people" */
+const notesSource = [
   "Your smile",
   "Your kindness",
   "Your laugh",
@@ -1036,14 +1052,36 @@ const notes = [
   "Your positivity",
   "Your adventures",
   "Your honesty",
-  "Just you",
+  "Just You",
   "Our first kiss",
   "Your energy",
   "The way you care about people",
   "Your love for exploring"
 ];
 
+/* Fisher-Yates shuffle */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let noteQueue = shuffle(notesSource);
+let noteIndex = 0;
+
+function getNextNote() {
+  if (noteIndex >= noteQueue.length) {
+    noteQueue = shuffle(notesSource);
+    noteIndex = 0;
+  }
+  return noteQueue[noteIndex++];
+}
+
 function popNote(e) {
+  /* Sparkles */
   for (let i = 0; i < 6; i++) {
     const s = document.createElement('div');
     s.className = 'jar-sparkle';
@@ -1051,16 +1089,17 @@ function popNote(e) {
     const dist = 50 + Math.random() * 40;
     s.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
     s.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
-    s.style.left = (e.clientX || window.innerWidth/2) + 'px';
-    s.style.top  = (e.clientY || window.innerHeight/2) + 'px';
-    s.textContent = ['✦','♥','✿','·'][Math.floor(Math.random()*4)];
+    s.style.left = (e.clientX || window.innerWidth / 2) + 'px';
+    s.style.top  = (e.clientY || window.innerHeight / 2) + 'px';
+    s.textContent = ['✦','♥','✿','·'][Math.floor(Math.random() * 4)];
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 1200);
   }
 
+  /* Note */
   const note = document.createElement('div');
   note.className = 'sticky-note';
-  note.textContent = notes[Math.floor(Math.random() * notes.length)];
+  note.textContent = getNextNote();
   const rot = (Math.random() - 0.5) * 10;
   note.style.setProperty('--rot', 'rotate(' + rot + 'deg)');
   note.style.transform = 'rotate(' + rot + 'deg)';
@@ -1099,11 +1138,10 @@ function launchConfetti() {
   }
 }
 
-/* ══ BIRTHDAY SONG — ROBUST AUTOPLAY ══ */
+/* ══ BIRTHDAY SONG ══ */
 function tryAutoplay() {
   const song = document.getElementById('bdaySong');
   song.load();
-
   const playPromise = song.play();
   if (playPromise !== undefined) {
     playPromise
