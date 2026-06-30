@@ -4,43 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Anuja 🏔️</title>
-<!-- FIXED: Correct Google Fonts CSS import URLs -->
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Oooh+Baby&family=Petit+Formal+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Oooh+Baby&family=Petit+Formal+Script&display=swap" rel="stylesheet">
 <style>
 :root {
-  --olive: #4a6741;
-  --olive-light: #6a8c60;
-  --olive-dark: #2e4229;
-  --cream: #faf8f0;
-  --paper: #fffef8;
-  --paper-dark: #f5f0e4;
-  --kraft: #c4a882;
-  --kraft-dark: #9e7f59;
-  --ink: #2a2118;
-  --ink-light: #5a4a38;
-  --blush: #e8d5c4;
-  --gold: #c9a84c;
-  --gold-light: #e8c97a;
-  --muted: #8a7a6a;
-  --wax: #8b3a3a;
-  --music-bar-height: 130px;
+  /* ===== Botanical letterhead palette ===== */
+  --cream: #f6f0e1;
+  --cream-deep: #ecdfc4;
+  --paper: #fffdf6;
+  --paper-warm: #faf3e6;
+  --paper-kraft: #ead9bd;
+  --kraft: #c3a378;
+  --kraft-dark: #9c7c54;
+  --ink: #3c3122;
+  --ink-light: #6c5d48;
+  --blush: #e3cbb3;
+  --gold: #b58a3f;
+  --gold-light: #d9b876;
+  --gold-pale: #ecd9a8;
+  --olive: #56683f;
+  --olive-light: #7c9163;
+  --olive-dark: #34421f;
+  --sage: #93a37c;
+  --muted: #8d7d65;
+  --wax: #7c3b34;
+  --line: rgba(150,116,68,0.22);
+  --music-bar-height: 206px;
 }
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
 html, body {
   height: 100%; overflow: hidden;
-  background: var(--cream);
   font-family: 'Spectral', Georgia, serif;
   color: var(--ink);
 }
 
-/* Paper texture overlay */
+body {
+  background: radial-gradient(ellipse at 30% 0%, #fbf6e9 0%, var(--cream) 48%, var(--cream-deep) 100%);
+}
+
+/* Paper grain texture overlay */
 body::before {
   content: '';
   position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
   pointer-events: none; z-index: 0;
+}
+/* faint aged-paper vignette */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  box-shadow: inset 0 0 140px rgba(120,92,52,0.16), inset 0 0 40px rgba(120,92,52,0.10);
+  pointer-events: none; z-index: 0;
+}
+
+/* ══════════════════════════════
+   STATIONERY FRAME — persists across every page
+══════════════════════════════ */
+.stationery-border {
+  position: fixed; inset: 9px;
+  border: 1px solid var(--gold-pale);
+  pointer-events: none; z-index: 2;
+}
+.stationery-border::after {
+  content: '';
+  position: absolute; inset: 5px;
+  border: 1px solid rgba(181,138,63,0.16);
+}
+.corner-deco {
+  position: fixed;
+  width: 152px; height: 168px;
+  opacity: 0.62;
+  z-index: 1;
+  pointer-events: none;
+}
+.corner-tl { top: -6px; left: -6px; }
+.corner-tr { top: -6px; right: -6px; transform: scaleX(-1); }
+.corner-bl { bottom: -6px; left: -6px; transform: scaleY(-1); }
+.corner-br { bottom: -6px; right: -6px; transform: scale(-1,-1); }
+@media (max-width: 600px) {
+  .corner-deco { width: 96px; height: 106px; opacity: 0.5; }
 }
 
 /* ══ FLOATING PARTICLES ══ */
@@ -49,13 +92,13 @@ body::before {
   pointer-events: none;
   animation: particleRise 6s ease-in forwards;
   z-index: 999;
-  font-size: 16px;
-  opacity: 0.7;
+  font-size: 15px;
+  opacity: 0.65;
 }
 @keyframes particleRise {
-  0%   { transform: translateY(0) rotate(0deg) scale(1);   opacity: 0.8; }
-  50%  { opacity: 0.6; }
-  100% { transform: translateY(-115vh) rotate(540deg) scale(0.5); opacity: 0; }
+  0%   { transform: translateY(0) rotate(0deg) scale(1);   opacity: 0.75; }
+  50%  { opacity: 0.55; }
+  100% { transform: translateY(-115vh) rotate(420deg) scale(0.5); opacity: 0; }
 }
 
 /* ══ PAGES ══ */
@@ -63,13 +106,13 @@ body::before {
   position: fixed; inset: 0;
   display: none; flex-direction: column;
   justify-content: center; align-items: center;
-  text-align: center; padding: 30px 20px;
-  padding-bottom: calc(var(--music-bar-height) + 20px);
+  text-align: center; padding: 30px 24px;
+  padding-bottom: calc(var(--music-bar-height) + 16px);
   z-index: 10;
 }
-.page.active { display: flex; animation: fadeIn 0.7s cubic-bezier(0.4,0,0.2,1); }
+.page.active { display: flex; animation: fadeIn 0.8s cubic-bezier(0.4,0,0.2,1); }
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -80,156 +123,182 @@ body::before {
 
 h1.main-title {
   font-family: 'Allura', cursive;
-  font-size: clamp(3rem, 8vw, 5rem);
+  font-size: clamp(2.8rem, 8vw, 4.6rem);
   color: var(--olive-dark);
-  line-height: 1.1;
-  letter-spacing: 0.02em;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
 }
 h2.section-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
   font-weight: 300;
   font-style: italic;
   color: var(--ink);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 .subtitle {
   font-family: 'Spectral', serif;
-  font-size: 1rem;
-  font-weight: 300;
-  color: var(--muted);
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
 }
 .body-text {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 300;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--ink-light);
 }
 
 /* ══ BUTTONS ══ */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  margin: 8px; padding: 13px 32px;
+  margin: 8px; padding: 13px 30px;
   border: 1px solid var(--olive);
-  background: transparent;
+  background: var(--paper-warm);
   color: var(--olive-dark);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.05rem; font-weight: 400;
-  letter-spacing: 0.1em; text-transform: uppercase;
-  cursor: pointer; border-radius: 2px;
-  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
-  position: relative; overflow: hidden;
+  font-size: 1rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  cursor: pointer; border-radius: 3px;
+  transition: background 0.4s ease, transform 0.25s ease, box-shadow 0.3s ease, color 0.4s ease;
+  box-shadow: 0 2px 8px rgba(120,92,52,0.08);
 }
-.btn::before {
-  content: '';
-  position: absolute; inset: 0;
+.btn:hover {
   background: var(--olive);
-  transform: translateX(-101%);
-  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-  z-index: -1;
+  color: var(--paper);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(86,104,63,0.25);
 }
-.btn:hover { color: #fff; border-color: var(--olive); }
-.btn:hover::before { transform: translateX(0); }
-.btn:active { transform: scale(0.98); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 .btn-ghost {
-  background: rgba(255,255,255,0.6);
+  background: rgba(255,253,246,0.7);
   border: 1px solid var(--kraft);
   color: var(--ink-light);
 }
-.btn-ghost::before { background: var(--kraft-dark); }
+.btn-ghost:hover { background: var(--kraft-dark); color: var(--paper); }
 
 /* ══ BACK BUTTON ══ */
 #backBtn {
-  position: fixed; bottom: calc(var(--music-bar-height) + 12px); left: 20px;
-  background: rgba(255,255,255,0.7);
+  position: fixed; bottom: calc(var(--music-bar-height) + 16px); left: 22px;
+  background: var(--paper-warm);
   border: 1px solid var(--kraft);
-  color: var(--muted); font-size: 0.8rem;
-  padding: 7px 16px; z-index: 2000; display: none;
-  cursor: pointer; font-family: 'Spectral', serif;
-  letter-spacing: 0.05em;
+  color: var(--ink-light); font-size: 0.78rem;
+  padding: 9px 20px; z-index: 2000; display: none;
+  cursor: pointer; font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.1em; font-weight: 500;
+  border-radius: 3px;
   transition: all 0.3s;
-  backdrop-filter: blur(4px);
-  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(120,92,52,0.1);
 }
-#backBtn:hover { background: var(--paper); color: var(--olive-dark); }
+#backBtn:hover { background: var(--olive); color: var(--paper); border-color: var(--olive); transform: translateY(-1px); }
+#backBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-/* ══ PAGE 0 — QUESTION ══ */
-.question-card {
+/* ══ ORNAMENT DIVIDERS ══ */
+.ornament-rule {
+  display: flex; align-items: center; gap: 12px;
+  margin: 16px 0;
+  color: var(--gold);
+  font-size: 0.85rem; letter-spacing: 0.2em;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+}
+.flourish-heart { width: 70px; height: 22px; margin: 6px auto; display:block; opacity:0.85; }
+
+/* ══ CARDS (shared luxury-stationery look) ══ */
+.question-card, .letter-card, .final-card, .hug-card {
   background: var(--paper);
-  border: 1px solid var(--blush);
-  border-radius: 4px;
-  padding: 50px 40px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(90,70,40,0.10), 0 2px 10px rgba(90,70,40,0.06);
+}
+.question-card::before, .final-card::before, .hug-card::before {
+  content: '';
+  position: absolute; inset: 7px;
+  border: 1px solid rgba(181,138,63,0.22);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.question-card {
+  padding: 52px 40px 44px;
   max-width: 480px;
   width: 90%;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.07), 0 2px 8px rgba(0,0,0,0.04);
 }
 .question-card .ornament {
   font-family: 'Allura', cursive;
   font-size: 2rem;
   color: var(--gold);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .question-card .divider {
   width: 60px; height: 1px;
   background: linear-gradient(90deg, transparent, var(--kraft), transparent);
   margin: 20px auto;
 }
-.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
 
 /* ══ PAGE 2 — ENVELOPE ══ */
 .env-scene {
   position: relative;
   width: min(360px, 90vw);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .envelope {
   position: relative;
   width: 100%;
   padding-top: 62%;
   cursor: pointer;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.18));
+  filter: drop-shadow(0 22px 38px rgba(90,68,38,0.22));
   transition: transform 0.3s;
 }
-.envelope:hover { transform: scale(1.02); }
+.envelope:hover { transform: scale(1.015) rotate(-0.2deg); }
 .env-body {
   position: absolute; inset: 0;
-  background: linear-gradient(160deg, #d4b896, #c4a580, #b8956a);
-  border-radius: 4px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23k)' opacity='0.10'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, #d9bd92, #c8a575, #b6885a);
+  border-radius: 3px;
   overflow: hidden;
 }
 .env-body::after {
   content: '';
   position: absolute; inset: 0;
   background:
-    linear-gradient(135deg, transparent 49.5%, rgba(0,0,0,0.06) 49.5%, rgba(0,0,0,0.06) 50.5%, transparent 50.5%),
-    linear-gradient(225deg, transparent 49.5%, rgba(0,0,0,0.06) 49.5%, rgba(0,0,0,0.06) 50.5%, transparent 50.5%);
+    linear-gradient(135deg, transparent 49.5%, rgba(70,48,20,0.08) 49.5%, rgba(70,48,20,0.08) 50.5%, transparent 50.5%),
+    linear-gradient(225deg, transparent 49.5%, rgba(70,48,20,0.08) 49.5%, rgba(70,48,20,0.08) 50.5%, transparent 50.5%);
 }
 .env-bottom-fold {
   position: absolute; bottom: 0; left: 0; right: 0; height: 55%;
   clip-path: polygon(0 100%, 50% 0%, 100% 100%);
-  background: linear-gradient(175deg, #b8906a, #a87d58);
+  background: linear-gradient(175deg, #bb9265, #a47a4f);
   z-index: 2;
 }
 .env-left-fold {
   position: absolute; bottom: 0; left: 0; width: 50%; height: 100%;
   clip-path: polygon(0 0, 0 100%, 100% 100%);
-  background: linear-gradient(135deg, #c4a07a, #b49060);
+  background: linear-gradient(135deg, #cba87c, #b8945f);
   z-index: 1;
 }
 .env-right-fold {
   position: absolute; bottom: 0; right: 0; width: 50%; height: 100%;
   clip-path: polygon(100% 0, 0 100%, 100% 100%);
-  background: linear-gradient(225deg, #c4a07a, #b49060);
+  background: linear-gradient(225deg, #cba87c, #b8945f);
   z-index: 1;
 }
 .env-flap {
   position: absolute; top: 0; left: 0; right: 0;
   height: 55%;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(175deg, #cca882, #b89070);
+  background: linear-gradient(175deg, #d4b283, #b8935f);
   z-index: 4;
   transform-origin: top center;
   transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
@@ -237,29 +306,39 @@ h2.section-title {
 .env-flap::after {
   content: '';
   position: absolute; inset: 0;
-  background: linear-gradient(175deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  background: linear-gradient(175deg, rgba(255,255,255,0.18) 0%, transparent 60%);
 }
 .envelope.opening .env-flap {
   transform: rotateX(180deg);
   z-index: 0;
 }
+/* twine bow behind the seal */
+.env-twine {
+  position: absolute; top: 38%; left: 50%;
+  width: 90px; height: 60px;
+  transform: translate(-50%,-50%);
+  z-index: 5;
+  opacity: 0.85;
+  transition: opacity 0.4s;
+}
+.envelope.opening .env-twine { opacity: 0; }
 .wax-seal {
   position: absolute;
   top: 42%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 52px; height: 52px;
+  width: 54px; height: 54px;
   z-index: 6;
   transition: all 0.4s;
 }
-.wax-seal svg { width: 100%; height: 100%; }
+.wax-seal svg { width: 100%; height: 100%; filter: drop-shadow(0 3px 4px rgba(60,30,20,0.35)); }
 .envelope.opening .wax-seal {
   transform: translate(-50%, -50%) scale(0) rotate(180deg);
   opacity: 0;
 }
 .env-address {
   position: absolute;
-  bottom: 18%; left: 50%;
+  bottom: 17%; left: 50%;
   transform: translateX(-50%);
   text-align: center;
   z-index: 5;
@@ -268,15 +347,15 @@ h2.section-title {
 .env-address .to-line {
   font-family: 'Allura', cursive;
   font-size: 2rem;
-  color: var(--ink-light);
-  text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+  color: #4a3520;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.35);
 }
 .env-address .from-line {
   font-family: 'Spectral', serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  color: var(--ink-light);
-  opacity: 0.7;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: #4a3520;
+  opacity: 0.65;
   margin-top: 2px;
 }
 
@@ -284,64 +363,71 @@ h2.section-title {
 .letter-card {
   display: none;
   max-width: 440px; width: 90%;
-  background: var(--paper);
-  border: 1px solid var(--blush);
-  padding: 40px 36px 36px;
+  padding: 42px 38px 34px;
   position: relative;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.09);
   animation: slideUp 0.6s cubic-bezier(0.4,0,0.2,1);
 }
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.letter-card::before {
-  content: '';
-  position: absolute; left: 20px; top: 0; bottom: 0; width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(180,150,120,0.25), transparent);
+.letter-card::before { display:none; }
+.letter-card .letter-corner {
+  position: absolute; top: 10px; left: 14px;
+  width: 30px; height: 30px; opacity: 0.55;
+}
+.letter-card .letter-corner-r {
+  position: absolute; bottom: 10px; right: 14px;
+  width: 30px; height: 30px; opacity: 0.5;
+  transform: scale(-1,-1);
 }
 .letter-date {
   font-family: 'Spectral', serif;
-  font-size: 0.8rem; letter-spacing: 0.12em;
+  font-size: 0.76rem; letter-spacing: 0.14em;
   color: var(--muted); text-align: right;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .letter-salutation {
   font-family: 'Allura', cursive;
-  font-size: 2.2rem; color: var(--olive-dark);
+  font-size: 2.3rem; color: var(--olive-dark);
+  margin-bottom: 6px;
+}
+.letter-divider {
+  width: 46px; height: 1px;
+  background: linear-gradient(90deg, var(--gold-light), transparent);
   margin-bottom: 16px;
 }
-/* FIXED: Oooh Baby applied only to typewriter body */
 #typewriter {
   font-family: 'Oooh Baby', cursive;
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   font-weight: 400;
-  line-height: 2;
+  line-height: 2.05;
   color: var(--ink-light);
   white-space: pre-line;
   min-height: 120px;
+  text-align: left;
 }
 .letter-lines {
-  position: absolute; left: 28px; right: 24px;
-  top: 115px; bottom: 70px;
+  position: absolute; left: 30px; right: 26px;
+  top: 128px; bottom: 78px;
   background-image: repeating-linear-gradient(
-    transparent, transparent 32px,
-    rgba(180,160,130,0.12) 32px, rgba(180,160,130,0.12) 33px
+    transparent, transparent 33px,
+    rgba(170,140,90,0.14) 33px, rgba(170,140,90,0.14) 34px
   );
   pointer-events: none;
 }
 .letter-signature {
   font-family: 'Allura', cursive;
   font-size: 1.8rem; color: var(--olive);
-  text-align: right; margin-top: 16px;
+  text-align: right; margin-top: 14px;
 }
 
-/* ══ PAGE 3 — PHOTO ALBUM ══ */
+/* ══ PAGE 3 — PHOTO ALBUM (scrapbook) ══ */
 .album-container {
   perspective: 1800px;
   width: min(320px, 88vw);
   height: 380px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 .album {
   width: 100%; height: 100%;
@@ -350,25 +436,26 @@ h2.section-title {
 }
 .album-page {
   position: absolute; inset: 0;
-  background: var(--paper);
+  background: var(--paper-warm);
   backface-visibility: hidden;
   transform-origin: left center;
   transition: transform 1.0s cubic-bezier(0.4,0,0.2,1);
-  border-radius: 2px;
-  box-shadow: 4px 0 20px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08);
+  border-radius: 3px;
+  box-shadow: 5px 0 22px rgba(70,52,28,0.14), 0 4px 16px rgba(70,52,28,0.10);
   overflow: hidden;
+  border: 1px solid rgba(181,138,63,0.18);
 }
 .album-page.flipped { transform: rotateY(-170deg); }
 .page-inner {
   padding: 20px 18px 16px;
   height: 100%;
   display: flex; flex-direction: column;
-  background: var(--paper);
+  background: var(--paper-warm);
 }
 .photo-frame {
   flex: 1;
-  background: var(--paper-dark);
-  border: 1px solid rgba(180,150,120,0.3);
+  background: var(--paper-kraft);
+  border: 1px solid rgba(150,116,68,0.3);
   border-radius: 2px;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
@@ -378,59 +465,79 @@ h2.section-title {
 .photo-frame::before {
   content: '';
   position: absolute; inset: 6px;
-  border: 1px dashed rgba(180,150,120,0.2);
+  border: 1px dashed rgba(150,116,68,0.25);
   border-radius: 1px;
+  z-index: 2;
+  pointer-events: none;
 }
-.photo-frame .photo-icon {
-  font-size: 2.5rem; opacity: 0.25;
+.photo-frame::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(135deg, var(--kraft) 0 9px, transparent 9px),
+    linear-gradient(225deg, var(--kraft) 0 9px, transparent 9px),
+    linear-gradient(45deg,  var(--kraft) 0 9px, transparent 9px),
+    linear-gradient(315deg, var(--kraft) 0 9px, transparent 9px);
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: top left, top right, bottom left, bottom right;
+  opacity: 0.55;
 }
+.photo-frame .photo-icon { font-size: 2.5rem; opacity: 0.25; }
 .photo-frame .photo-num {
   font-family: 'Allura', cursive;
   font-size: 3.5rem;
-  color: rgba(180,150,120,0.35);
+  color: rgba(150,116,68,0.4);
 }
 .tape {
-  width: 48px; height: 14px;
-  background: rgba(255,240,180,0.75);
-  border: 1px solid rgba(200,180,120,0.4);
+  width: 52px; height: 16px;
+  background:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.18) 0 3px, transparent 3px 7px),
+    rgba(235,222,191,0.82);
+  border: 1px solid rgba(160,128,80,0.3);
   position: absolute;
   border-radius: 1px;
+  box-shadow: 0 2px 4px rgba(70,52,28,0.12);
 }
-.tape-top { top: -2px; left: 50%; transform: translateX(-50%) rotate(-1.5deg); }
-.tape-bottom { bottom: -2px; left: 50%; transform: translateX(-50%) rotate(1deg); }
+.tape-top { top: -3px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+.tape-bottom { bottom: -3px; left: 50%; transform: translateX(-50%) rotate(1.6deg); }
 .photo-caption {
   margin-top: 12px;
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.05rem; font-style: italic;
   font-weight: 300;
-  color: var(--muted);
+  color: var(--ink-light);
   text-align: center;
   line-height: 1.5;
 }
 .photo-date {
   font-family: 'Spectral', serif;
-  font-size: 0.7rem; letter-spacing: 0.1em;
-  color: rgba(140,120,100,0.6);
+  font-size: 0.68rem; letter-spacing: 0.12em;
+  color: var(--muted);
   text-align: right; margin-top: 4px;
 }
 .album-tab {
   position: absolute; right: -1px; top: 50%;
   transform: translateY(-50%);
-  width: 24px; height: 60px;
-  background: var(--paper-dark);
-  border: 1px solid rgba(180,150,120,0.3);
+  width: 24px; height: 62px;
+  background: var(--paper-kraft);
+  border: 1px solid rgba(150,116,68,0.35);
   border-left: none;
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 4px 4px 0;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   writing-mode: vertical-lr;
   font-family: 'Spectral', serif;
   font-size: 0.65rem; letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--ink-light);
+  transition: background 0.3s;
 }
+.album-tab:hover { background: var(--gold-pale); }
+.album-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 .page-counter {
   font-family: 'Spectral', serif;
-  font-size: 0.75rem; letter-spacing: 0.12em;
+  font-size: 0.74rem; letter-spacing: 0.14em;
   color: var(--muted);
   text-align: center;
   margin-bottom: 10px;
@@ -440,22 +547,36 @@ h2.section-title {
   height: 100%;
   object-fit: cover;
   display: block;
+  position: relative;
+  z-index: 1;
 }
+.photo-frame.no-photo .album-photo { display: none; }
+.photo-frame .photo-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: rgba(150,116,68,0.55);
+  z-index: 1;
+}
+.photo-frame.no-photo .photo-fallback { display: flex; }
 
 /* ══ PAGE 4 — JAR ══ */
 .jar-container {
   position: relative;
-  width: 180px; height: 220px;
+  width: 178px; height: 218px;
   cursor: pointer;
-  margin: 0 auto 10px;
+  margin: 0 auto 8px;
 }
-.jar-svg { width: 100%; height: 100%; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.12)); transition: transform 0.3s; }
-.jar-container:hover .jar-svg { transform: scale(1.05) rotate(-1deg); }
+.jar-svg { width: 100%; height: 100%; filter: drop-shadow(0 14px 26px rgba(90,68,38,0.18)); transition: transform 0.3s; }
+.jar-container:hover .jar-svg { transform: scale(1.04) rotate(-1deg); }
 .jar-sparkle {
   position: absolute;
   pointer-events: none;
   animation: sparkleAnim 1.2s ease-out forwards;
   font-size: 12px;
+  color: var(--gold);
 }
 @keyframes sparkleAnim {
   0%   { opacity: 1; transform: scale(0) translate(0,0); }
@@ -464,18 +585,26 @@ h2.section-title {
 }
 .sticky-note {
   position: fixed;
-  background: #fffde4;
-  border-top: 3px solid var(--gold-light);
-  padding: 14px 16px;
+  background: var(--paper-warm);
+  border: 1px solid var(--gold-pale);
+  padding: 16px 16px 12px;
   font-family: 'Allura', cursive;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   color: var(--ink);
-  border-radius: 1px;
-  box-shadow: 2px 6px 14px rgba(0,0,0,0.1), inset 0 0 0 1px rgba(200,180,120,0.2);
+  border-radius: 2px;
+  box-shadow: 3px 8px 18px rgba(70,52,28,0.16), inset 0 0 0 1px rgba(200,168,110,0.18);
   z-index: 500;
   max-width: 180px;
-  line-height: 1.5;
+  line-height: 1.4;
   animation: noteAppear 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.sticky-note::before {
+  content: '';
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+  width: 16px; height: 16px;
+  border: 2px solid var(--kraft-dark);
+  border-radius: 50%;
+  background: transparent;
 }
 @keyframes noteAppear {
   from { transform: var(--rot) scale(0) translateY(10px); }
@@ -484,121 +613,98 @@ h2.section-title {
 
 /* ══ PAGE 5 — FINAL ══ */
 .final-card {
-  background: var(--paper);
-  border: 1px solid var(--blush);
-  padding: 50px 40px;
+  padding: 50px 38px 42px;
   max-width: 460px; width: 90%;
-  border-radius: 4px;
-  box-shadow: 0 30px 70px rgba(0,0,0,0.1);
-  position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
-.final-card::before {
-  content: '';
-  position: absolute; inset: 8px;
-  border: 1px solid rgba(200,168,120,0.2);
-  pointer-events: none;
-}
-.final-icon { font-size: 4rem; animation: pulse 1.8s ease-in-out infinite; }
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
-}
+.final-icon { font-size: 3.6rem; }
 .final-title {
   font-family: 'Allura', cursive;
-  font-size: clamp(2.8rem, 7vw, 4rem);
+  font-size: clamp(2.4rem, 6.5vw, 3.4rem);
   color: var(--olive-dark);
-  margin: 16px 0 8px;
-  line-height: 1.1;
+  margin: 14px 0 6px;
+  line-height: 1.15;
 }
 .final-sub {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem; font-style: italic; font-weight: 300;
+  font-size: 1.3rem; font-style: italic; font-weight: 300;
   color: var(--muted);
 }
-
-/* FIXED: Final page handwritten message */
 .final-message {
   font-family: 'Petit Formal Script', cursive;
-  font-size: 1.05rem;
-  line-height: 2;
+  font-size: 1.02rem;
+  line-height: 1.95;
   color: var(--ink-light);
-  margin-top: 16px;
-  text-align: left;
+  margin-top: 6px;
+  text-align: center;
+  max-height: 38vh;
+  overflow-y: auto;
+  padding: 0 2px;
 }
+.final-message .f-line { margin: 10px 0; }
+.final-message .f-divider {
+  width: 28px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  margin: 8px auto;
+  opacity: 0.8;
+}
+.final-message::-webkit-scrollbar { width: 5px; }
+.final-message::-webkit-scrollbar-thumb { background: var(--gold-pale); border-radius: 4px; }
 
-/* Birthday song button */
 .song-btn {
   display: inline-flex; align-items: center; gap: 8px;
-  margin: 8px; padding: 10px 24px;
+  margin: 8px; padding: 10px 22px;
   border: 1px solid var(--gold);
-  background: rgba(201,168,76,0.08);
+  background: rgba(217,184,118,0.12);
   color: var(--ink-light);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 0.95rem; font-weight: 400;
+  font-size: 0.92rem; font-weight: 500;
   letter-spacing: 0.08em;
-  cursor: pointer; border-radius: 2px;
+  cursor: pointer; border-radius: 3px;
   transition: all 0.3s;
 }
-.song-btn:hover { background: rgba(201,168,76,0.18); }
-#songControls { margin-top: 12px; }
+.song-btn:hover { background: rgba(217,184,118,0.25); transform: translateY(-1px); }
+.song-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#songControls { margin-top: 14px; }
 
 /* ══════════════════════════
-   MUSIC BAR
+   MUSIC BAR — floating stationery player
 ══════════════════════════ */
 .music-bar {
   position: fixed;
-  bottom: 0; left: 0; right: 0;
-  height: var(--music-bar-height);
-  background: rgba(250,248,240,0.97);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(196,168,130,0.3);
+  left: 14px; right: 14px; bottom: 14px;
+  height: calc(var(--music-bar-height) - 14px);
+  background: rgba(250,243,230,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 16px 12px;
-  gap: 10px;
-  box-shadow: 0 -8px 32px rgba(0,0,0,0.06);
+  padding: 14px 16px 16px;
+  gap: 8px;
+  box-shadow: 0 -4px 0 rgba(0,0,0,0), 0 14px 34px rgba(90,70,40,0.14);
 }
-
-/* Decorative top rule */
 .music-bar::before {
   content: '♪';
   position: absolute;
-  top: -11px; left: 50%;
+  top: -13px; left: 50%;
   transform: translateX(-50%);
-  background: var(--cream);
-  width: 28px; height: 22px;
+  background: var(--paper);
+  width: 28px; height: 24px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 0.75rem;
-  color: var(--kraft);
-  border: 1px solid rgba(196,168,130,0.35);
-  border-radius: 2px;
+  font-size: 0.78rem;
+  color: var(--gold);
+  border: 1px solid var(--gold-pale);
+  border-radius: 50%;
   line-height: 1;
-  padding-top: 2px;
 }
-
-/* Embed container */
-.music-embeds-wrapper {
-  width: min(280px, 92vw);
-  position: relative;
-}
-
-.music-embed {
-  width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.music-embed iframe {
-  border-radius: 10px;
-  display: block;
-  width: 100%;
-  height: 80px;
-}
+.music-embeds-wrapper { width: min(300px, 92vw); position: relative; }
+.music-embed { width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(90,70,40,0.12); }
+.music-embed iframe { border-radius: 12px; display: block; width: 100%; height: 152px; }
 
 /* ══ CONFETTI ══ */
 .confetti-piece {
@@ -614,73 +720,102 @@ h2.section-title {
 }
 
 /* ══ HUG PAGE ══ */
-.hug-card {
-  background: var(--paper);
-  border: 1px solid var(--blush);
-  padding: 50px 36px;
-  max-width: 400px; width: 90%;
-  border-radius: 4px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
-}
-
-/* ══ DECORATIVE RULES ══ */
-.ornament-rule {
-  display: flex; align-items: center; gap: 12px;
-  margin: 16px 0;
-  color: var(--kraft);
-  font-size: 0.9rem; letter-spacing: 0.2em;
-}
-.ornament-rule::before,
-.ornament-rule::after {
-  content: ''; flex: 1; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--kraft), transparent);
-}
+.hug-card { padding: 50px 36px 44px; max-width: 400px; width: 90%; }
 
 /* Page instruction hint */
 .hint {
   font-family: 'Spectral', serif;
-  font-size: 0.75rem; letter-spacing: 0.12em;
-  color: var(--muted); opacity: 0.7;
+  font-size: 0.72rem; letter-spacing: 0.14em;
+  color: var(--muted); opacity: 0.75;
   margin-top: 12px;
   text-transform: uppercase;
 }
-
-/* Instruction below envelope */
 #envInstruction {
   font-family: 'Spectral', serif;
-  font-size: 0.8rem; letter-spacing: 0.12em;
-  color: var(--muted); text-transform: uppercase;
+  font-size: 0.76rem; letter-spacing: 0.14em;
+  color: var(--gold); text-transform: uppercase;
   margin-top: 14px;
-  animation: breathe 2s ease-in-out infinite;
+  animation: breathe 2.2s ease-in-out infinite;
 }
 @keyframes breathe {
-  0%, 100% { opacity: 0.6; }
+  0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
 
-/* Smooth page dots */
-.page-dots {
-  display: flex; gap: 6px; justify-content: center;
-  margin-top: 18px;
-}
-.page-dots span {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--blush);
-  transition: all 0.3s;
-}
-.page-dots span.active { background: var(--olive); transform: scale(1.3); }
-
 /* ══ MOBILE ADJUSTMENTS ══ */
-@media (max-height: 700px) {
-  :root { --music-bar-height: 118px; }
-  .music-embed iframe { height: 72px; }
+@media (max-height: 760px) {
+  :root { --music-bar-height: 184px; }
+  .music-embed iframe { height: 132px; }
+}
+@media (max-height: 640px) {
+  :root { --music-bar-height: 168px; }
+  .music-embed iframe { height: 118px; }
+  .final-message { max-height: 30vh; font-size: 0.95rem; }
 }
 @media (max-width: 400px) {
   .music-embeds-wrapper { width: 96vw; }
+  .question-card, .hug-card { padding: 40px 26px 34px; }
+  .final-card { padding: 38px 24px 34px; }
+}
+
+/* ══ REDUCED MOTION ══ */
+@media (prefers-reduced-motion: reduce) {
+  .particle, .final-icon, #envInstruction { animation: none !important; }
+  .btn, .song-btn, #backBtn, .envelope { transition: none !important; }
 }
 </style>
 </head>
 <body>
+
+<!-- Hidden SVG symbol defs for botanical motifs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="flowerSmall">
+      <circle cx="0" cy="-5.2" r="3.3" fill="var(--blush)"/>
+      <circle cx="4.8" cy="-1.6" r="3.3" fill="var(--blush)"/>
+      <circle cx="3" cy="4.2" r="3.3" fill="var(--blush)"/>
+      <circle cx="-3" cy="4.2" r="3.3" fill="var(--blush)"/>
+      <circle cx="-4.8" cy="-1.6" r="3.3" fill="var(--blush)"/>
+      <circle cx="0" cy="0" r="2.1" fill="var(--gold)"/>
+    </g>
+    <path id="starSmall" d="M0,-6 L1.5,-1.5 L6,0 L1.5,1.5 L0,6 L-1.5,1.5 L-6,0 L-1.5,-1.5 Z" fill="var(--gold)"/>
+    <symbol id="cornerSprig" viewBox="0 0 200 220">
+      <path d="M14,206 C46,168 64,138 74,98 C82,66 88,42 98,14" fill="none" stroke="var(--olive)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M74,98 C58,90 46,86 30,86" fill="none" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M58,140 C42,136 30,138 18,148" fill="none" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="40" cy="178" rx="13" ry="5.5" fill="var(--sage)" opacity="0.9" transform="rotate(-30 40 178)"/>
+      <ellipse cx="52" cy="158" rx="12" ry="5" fill="var(--olive-light)" opacity="0.9" transform="rotate(-40 52 158)"/>
+      <ellipse cx="30" cy="150" rx="11" ry="4.6" fill="var(--sage)" opacity="0.85" transform="rotate(10 30 150)"/>
+      <ellipse cx="66" cy="128" rx="12" ry="5" fill="var(--olive-light)" opacity="0.9" transform="rotate(-48 66 128)"/>
+      <ellipse cx="22" cy="142" rx="10" ry="4.2" fill="var(--olive)" opacity="0.8" transform="rotate(25 22 142)"/>
+      <ellipse cx="78" cy="106" rx="11" ry="4.6" fill="var(--sage)" opacity="0.9" transform="rotate(-55 78 106)"/>
+      <ellipse cx="34" cy="92" rx="10" ry="4.2" fill="var(--olive-light)" opacity="0.85" transform="rotate(15 34 92)"/>
+      <ellipse cx="20" cy="88" rx="9" ry="3.8" fill="var(--olive)" opacity="0.75" transform="rotate(30 20 88)"/>
+      <ellipse cx="86" cy="78" rx="10" ry="4.2" fill="var(--sage)" opacity="0.85" transform="rotate(-58 86 78)"/>
+      <ellipse cx="92" cy="52" rx="9" ry="3.8" fill="var(--olive-light)" opacity="0.85" transform="rotate(-65 92 52)"/>
+      <ellipse cx="98" cy="28" rx="8" ry="3.4" fill="var(--sage)" opacity="0.85" transform="rotate(-70 98 28)"/>
+      <use href="#flowerSmall" x="40" y="178" transform="scale(1.3)" style="transform-origin:40px 178px;"/>
+      <use href="#flowerSmall" x="66" y="128" transform="scale(1.05)" style="transform-origin:66px 128px;"/>
+      <use href="#flowerSmall" x="92" y="52" transform="scale(0.9)" style="transform-origin:92px 52px;"/>
+      <use href="#starSmall" x="14" y="118"/>
+      <use href="#starSmall" x="108" y="86" transform="scale(0.8)" style="transform-origin:108px 86px;"/>
+      <use href="#starSmall" x="58" y="48" transform="scale(0.7)" style="transform-origin:58px 48px;"/>
+    </symbol>
+    <symbol id="smallLeafCorner" viewBox="0 0 60 60">
+      <path d="M4,56 C20,44 28,32 32,16" fill="none" stroke="var(--olive)" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="14" cy="46" rx="7" ry="3" fill="var(--sage)" opacity="0.85" transform="rotate(-35 14 46)"/>
+      <ellipse cx="24" cy="32" rx="6.5" ry="2.8" fill="var(--olive-light)" opacity="0.85" transform="rotate(-48 24 32)"/>
+      <use href="#starSmall" x="32" y="14" transform="scale(0.6)" style="transform-origin:32px 14px;"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- STATIONERY FRAME (persists across all pages) -->
+<div class="stationery-border" aria-hidden="true"></div>
+<svg class="corner-deco corner-tl" aria-hidden="true"><use href="#cornerSprig"/></svg>
+<svg class="corner-deco corner-tr" aria-hidden="true"><use href="#cornerSprig"/></svg>
+<svg class="corner-deco corner-bl" aria-hidden="true"><use href="#cornerSprig"/></svg>
+<svg class="corner-deco corner-br" aria-hidden="true"><use href="#cornerSprig"/></svg>
 
 <!-- BACK BUTTON -->
 <button id="backBtn" onclick="goBack()">← Back</button>
@@ -695,11 +830,11 @@ h2.section-title {
 ══════════════════════════════ -->
 <div class="page active" id="page0">
   <div class="question-card">
-    <div class="ornament script" style="color:var(--gold); font-size:2rem;">✦</div>
+    <div class="ornament script">✦</div>
     <h1 class="main-title" style="font-size:clamp(2rem,6vw,3.2rem);">For Anuja</h1>
-    <div class="ornament-rule">✦</div>
+    <div class="ornament-rule">❖</div>
     <p class="body-text" style="font-size:1rem;">What would you like for your birthday?</p>
-    <div class="btn-row" style="margin-top:24px;">
+    <div class="btn-row">
       <button class="btn" onclick="goToHug()">A Huge Hug</button>
       <button class="btn" onclick="go(1)">A Gift</button>
     </div>
@@ -709,11 +844,11 @@ h2.section-title {
 <!-- ══ HUG PAGE ══ -->
 <div class="page" id="pageHug">
   <div class="hug-card">
-    <div style="font-size:4rem;">🫂</div>
-    <h1 class="main-title" style="margin:12px 0 8px;">Thank You</h1>
-    <div class="ornament-rule">✦</div>
-    <p class="body-text" style="font-size:1.1rem; margin:12px 0;">Sending you the warmest hug, across every mile.</p>
-    <p class="script" style="font-size:2.2rem; color:var(--olive); margin-top:12px;">Happy Birthday, Anuja.</p>
+    <div style="font-size:3.6rem;">🫂</div>
+    <h1 class="main-title" style="margin:12px 0 6px;">Thank You</h1>
+    <div class="ornament-rule">❖</div>
+    <p class="body-text" style="font-size:1.1rem; margin:10px 0;">Sending you the warmest hug, across every mile.</p>
+    <p class="script" style="font-size:2.1rem; color:var(--olive); margin-top:10px;">Happy Birthday, Anuja.</p>
     <button class="btn-ghost btn" style="margin-top:20px;" onclick="location.reload()">Start Again</button>
   </div>
 </div>
@@ -722,10 +857,10 @@ h2.section-title {
      PAGE 1 — GIFT INTRO
 ══════════════════════════════ -->
 <div class="page" id="page1">
-  <p class="subtitle" style="letter-spacing:0.25em; margin-bottom:20px;">A WORLD MADE FOR YOU</p>
+  <p class="subtitle" style="margin-bottom:18px;">A World Made For You</p>
   <h1 class="main-title">A Grand Choice.</h1>
-  <div class="ornament-rule" style="max-width:300px; margin:20px auto;">✦</div>
-  <p class="body-text" style="max-width:360px; margin:0 auto 32px;">Since you asked for a gift, here is something that cannot be wrapped — a collection of moments and memories, made just for you, mayalu.</p>
+  <div class="ornament-rule" style="max-width:300px; margin:18px auto;">❖</div>
+  <p class="body-text" style="max-width:360px; margin:0 auto 30px;">Since you asked for a gift, here is something that cannot be wrapped — a collection of moments and memories, made just for you, mayalu.</p>
   <button class="btn" onclick="go(2)">Begin →</button>
 </div>
 
@@ -741,18 +876,24 @@ h2.section-title {
         <div class="env-bottom-fold"></div>
         <div class="env-flap"></div>
 
+        <!-- Twine bow -->
+        <svg class="env-twine" viewBox="0 0 90 60" aria-hidden="true">
+          <path d="M5,30 Q45,5 85,30" fill="none" stroke="#cdbd9a" stroke-width="2"/>
+          <path d="M5,30 Q45,55 85,30" fill="none" stroke="#cdbd9a" stroke-width="2"/>
+        </svg>
+
         <!-- Wax Seal -->
         <div class="wax-seal">
           <svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="26" cy="26" r="25" fill="#8b3a3a"/>
-            <circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-            <circle cx="26" cy="26" r="17" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
-            <text x="26" y="30" text-anchor="middle" font-family="'Allura', cursive" font-size="14" fill="rgba(255,255,255,0.85)">A</text>
+            <circle cx="26" cy="26" r="25" fill="var(--wax)"/>
+            <circle cx="26" cy="26" r="21" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <circle cx="26" cy="26" r="17" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.5"/>
+            <text x="26" y="30" text-anchor="middle" font-family="'Allura', cursive" font-size="14" fill="rgba(255,255,255,0.88)">A</text>
           </svg>
         </div>
 
         <!-- Letter preview (visible when open) -->
-        <div id="letterSlide" style="position:absolute; top:5%; left:8%; width:84%; height:80%; background:var(--paper); border:1px solid rgba(180,150,120,0.2); z-index:1; transition:transform 0.9s cubic-bezier(0.4,0,0.2,1); transform:translateY(0); opacity:0;"></div>
+        <div id="letterSlide" style="position:absolute; top:5%; left:8%; width:84%; height:80%; background:var(--paper); border:1px solid rgba(150,116,68,0.25); z-index:1; transition:transform 0.9s cubic-bezier(0.4,0,0.2,1); transform:translateY(0); opacity:0;"></div>
 
         <!-- Addressing -->
         <div class="env-address">
@@ -766,12 +907,15 @@ h2.section-title {
 
   <!-- LETTER -->
   <div class="letter-card" id="letterCard">
+    <svg class="letter-corner" viewBox="0 0 60 60" aria-hidden="true"><use href="#smallLeafCorner"/></svg>
+    <svg class="letter-corner-r" viewBox="0 0 60 60" aria-hidden="true"><use href="#smallLeafCorner"/></svg>
     <div class="letter-lines"></div>
     <div class="letter-date">01 July 2026</div>
     <div class="letter-salutation">Dear Anuja,</div>
+    <div class="letter-divider"></div>
     <div id="typewriter"></div>
     <div class="letter-signature">Regards, G</div>
-    <div style="text-align:center; margin-top:24px;">
+    <div style="text-align:center; margin-top:22px;">
       <button class="btn" onclick="go(3)">Open the Memory Album →</button>
     </div>
   </div>
@@ -781,14 +925,14 @@ h2.section-title {
      PAGE 3 — PHOTO ALBUM
 ══════════════════════════════ -->
 <div class="page" id="page3">
-  <p class="subtitle" style="letter-spacing:0.2em; margin-bottom:14px;">OUR CHAPTER BOOK</p>
+  <p class="subtitle" style="margin-bottom:12px;">Our Chapter Book</p>
   <div class="page-counter" id="pageCounter">Page 1 of 5</div>
   <div class="album-container">
     <div class="album" id="album">
 
       <!-- BACK PAGE (always behind) -->
-      <div class="album-page" id="albumBack" style="z-index:0; background: var(--paper-dark);">
-        <div class="page-inner">
+      <div class="album-page" id="albumBack" style="z-index:0; background: var(--paper-kraft);">
+        <div class="page-inner" style="background:var(--paper-kraft);">
           <div class="photo-frame" style="justify-content:center;">
             <div class="photo-num">✦</div>
             <p class="body-text" style="font-size:1rem; padding:10px; color:var(--olive-dark); font-style:italic;">"The best is always yet to come."</p>
@@ -802,7 +946,8 @@ h2.section-title {
         <div class="page-inner">
           <div class="photo-frame">
             <div class="tape tape-top"></div>
-            <img src="image4.png" class="album-photo" alt="Memory Photo">
+            <img src="image4.png" class="album-photo" alt="Memory Photo" onerror="this.parentElement.classList.add('no-photo')">
+            <div class="photo-fallback"><span style="font-size:1.6rem;">🌿</span><span style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.08em;">PHOTO</span></div>
             <div class="tape tape-bottom"></div>
           </div>
           <p class="photo-caption">"A memory I never want to forget."</p>
@@ -816,7 +961,8 @@ h2.section-title {
         <div class="page-inner">
           <div class="photo-frame">
             <div class="tape tape-top"></div>
-            <img src="image3.png" class="album-photo" alt="Memory Photo">
+            <img src="image3.png" class="album-photo" alt="Memory Photo" onerror="this.parentElement.classList.add('no-photo')">
+            <div class="photo-fallback"><span style="font-size:1.6rem;">🌿</span><span style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.08em;">PHOTO</span></div>
             <div class="tape tape-bottom"></div>
           </div>
           <p class="photo-caption">"Our story is made of moments like these."</p>
@@ -830,7 +976,8 @@ h2.section-title {
         <div class="page-inner">
           <div class="photo-frame">
             <div class="tape tape-top"></div>
-            <img src="image2.png" class="album-photo" alt="Memory Photo">
+            <img src="image2.png" class="album-photo" alt="Memory Photo" onerror="this.parentElement.classList.add('no-photo')">
+            <div class="photo-fallback"><span style="font-size:1.6rem;">🌿</span><span style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.08em;">PHOTO</span></div>
             <div class="tape tape-bottom"></div>
           </div>
           <p class="photo-caption">"I want to make memories with you in trails, together."</p>
@@ -844,7 +991,8 @@ h2.section-title {
         <div class="page-inner">
           <div class="photo-frame">
             <div class="tape tape-top"></div>
-            <img src="image1.png" class="album-photo" alt="Memory Photo">
+            <img src="image1.png" class="album-photo" alt="Memory Photo" onerror="this.parentElement.classList.add('no-photo')">
+            <div class="photo-fallback"><span style="font-size:1.6rem;">🌿</span><span style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.08em;">PHOTO</span></div>
             <div class="tape tape-bottom"></div>
           </div>
           <p class="photo-caption">"My favourite of all, your smile makes the whole place brighter."</p>
@@ -856,8 +1004,8 @@ h2.section-title {
       <!-- PAGE 1 (front cover) -->
       <div class="album-page" id="albumP1" style="z-index:5;">
         <div class="page-inner">
-          <div class="photo-frame" style="background: linear-gradient(160deg, var(--paper-dark), var(--blush)); align-items:center; justify-content:center;">
-            <div style="font-family:'Allura', cursive; font-size:2.5rem; color:rgba(74,103,65,0.4); text-align:center; line-height:1.3;">My Favourite<br>Shades<br>of You</div>
+          <div class="photo-frame" style="background: linear-gradient(160deg, var(--paper-kraft), var(--blush)); align-items:center; justify-content:center;">
+            <div style="font-family:'Allura', cursive; font-size:2.3rem; color:var(--olive-dark); opacity:0.55; text-align:center; line-height:1.3;">My Favourite<br>Shades<br>of You</div>
           </div>
           <p class="photo-caption">"Where everything quietly began."</p>
           <p class="photo-date">A story worth telling</p>
@@ -868,46 +1016,46 @@ h2.section-title {
     </div>
   </div>
   <div class="hint">Tap the tab to turn each page</div>
-  <button class="btn" style="margin-top:18px;" onclick="go(4)">The Jar of Little Things →</button>
+  <button class="btn" style="margin-top:16px;" onclick="go(4)">The Jar of Little Things →</button>
 </div>
 
 <!-- ══════════════════════════════
      PAGE 4 — JAR
 ══════════════════════════════ -->
 <div class="page" id="page4">
-  <p class="subtitle" style="letter-spacing:0.2em; margin-bottom:8px;">A JAR OF LITTLE THINGS</p>
-  <h2 class="section-title" style="margin-bottom:20px;">All the things I admire about you</h2>
+  <p class="subtitle" style="margin-bottom:8px;">A Jar of Little Things</p>
+  <h2 class="section-title" style="margin-bottom:18px;">All the things I admire about you</h2>
 
   <div class="jar-container" onclick="popNote(event)">
     <svg class="jar-svg" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
       <!-- Lid -->
-      <rect x="40" y="18" width="100" height="20" rx="4" fill="#c4a07a" stroke="#a8885e" stroke-width="1"/>
-      <rect x="44" y="15" width="92" height="8" rx="3" fill="#d4b088" stroke="#b8966c" stroke-width="0.5"/>
-      <rect x="52" y="19" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.25)"/>
+      <rect x="40" y="18" width="100" height="20" rx="4" fill="#c8a577" stroke="#a07c50" stroke-width="1"/>
+      <rect x="44" y="15" width="92" height="8" rx="3" fill="#d8b58a" stroke="#bb9663" stroke-width="0.5"/>
+      <rect x="52" y="19" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.28)"/>
       <!-- Main jar body -->
       <path d="M48 38 Q40 40 38 60 L32 180 Q31 196 90 198 Q149 196 148 180 L142 60 Q140 40 132 38 Z"
-            fill="rgba(180,220,240,0.25)" stroke="#a0c0d0" stroke-width="1"/>
-      <path d="M52 50 Q50 100 52 170" stroke="rgba(255,255,255,0.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M60 45 Q57 100 60 175" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            fill="rgba(230,210,160,0.22)" stroke="#b6996a" stroke-width="1"/>
+      <path d="M52 50 Q50 100 52 170" stroke="rgba(255,255,255,0.5)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M60 45 Q57 100 60 175" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
       <path d="M50 38 Q42 40 40 60 L34 178 Q33 194 90 196 Q147 194 146 178 L140 60 Q138 40 130 38 Z"
-            fill="rgba(255,248,230,0.6)"/>
-      <text x="65" y="110" font-size="14" opacity="0.4">♥</text>
-      <text x="95" y="130" font-size="11" opacity="0.3">✦</text>
-      <text x="78" y="155" font-size="13" opacity="0.35">♥</text>
-      <text x="108" y="105" font-size="10" opacity="0.3">✦</text>
-      <text x="60" y="145" font-size="9" opacity="0.25">✦</text>
-      <text x="110" y="150" font-size="12" opacity="0.3">♥</text>
+            fill="rgba(255,248,228,0.55)"/>
+      <text x="65" y="110" font-size="14" opacity="0.4" fill="var(--wax)">♥</text>
+      <text x="95" y="130" font-size="11" opacity="0.4" fill="var(--gold)">✦</text>
+      <text x="78" y="155" font-size="13" opacity="0.35" fill="var(--wax)">♥</text>
+      <text x="108" y="105" font-size="10" opacity="0.4" fill="var(--gold)">✦</text>
+      <text x="60" y="145" font-size="9" opacity="0.3" fill="var(--gold)">✦</text>
+      <text x="110" y="150" font-size="12" opacity="0.35" fill="var(--wax)">♥</text>
       <path d="M48 38 Q40 40 38 80 L36 90 Q44 56 52 45 Z"
-            fill="rgba(255,255,255,0.15)"/>
-      <rect x="52" y="80" width="76" height="48" rx="3" fill="rgba(255,248,220,0.85)" stroke="rgba(180,150,100,0.4)" stroke-width="0.5"/>
+            fill="rgba(255,255,255,0.18)"/>
+      <rect x="52" y="80" width="76" height="48" rx="3" fill="rgba(255,250,232,0.92)" stroke="rgba(160,128,80,0.45)" stroke-width="0.5"/>
       <text x="90" y="100" text-anchor="middle" font-family="'Allura', cursive" font-size="13" fill="#6a4a28">Little</text>
       <text x="90" y="116" text-anchor="middle" font-family="'Allura', cursive" font-size="13" fill="#6a4a28">Things</text>
-      <ellipse cx="90" cy="193" rx="52" ry="5" fill="rgba(180,150,100,0.12)"/>
+      <ellipse cx="90" cy="193" rx="52" ry="5" fill="rgba(150,116,68,0.14)"/>
     </svg>
   </div>
 
-  <p class="body-text" style="font-size:0.95rem; color:var(--muted); margin-top:6px;">Tap the jar to open a little note</p>
-  <button class="btn" style="margin-top:20px;" onclick="go(5)">The Last Page →</button>
+  <p class="body-text" style="font-size:0.95rem; color:var(--muted); margin-top:4px;">Tap the jar to open a little note</p>
+  <button class="btn" style="margin-top:18px;" onclick="go(5)">The Last Page →</button>
 </div>
 
 <!-- ══════════════════════════════
@@ -917,20 +1065,24 @@ h2.section-title {
   <div class="final-card">
     <div class="final-icon">🎂</div>
     <h1 class="final-title">Happy Birthday, Stupid.</h1>
-    <div class="ornament-rule">✦</div>
+    <div class="ornament-rule">❖</div>
     <p class="final-sub">Wishing you the very best, Anuja.</p>
-    <!-- FIXED: Handwritten font for final message only -->
-    <p class="final-message">
-      May this year bring you endless happiness, exciting adventures, beautiful memories, and countless reasons to smile.<br><br>
-      You are going to do wonderful things in life. Keep believing in yourself, keep moving forward, and never stop chasing what makes you happy.<br><br>
-      Cherish every moment, embrace every opportunity, and never regret the decisions that shape your journey.<br><br>
-      Have an amazing birthday, Anuja.
-    </p>
-    <div id="songControls" style="margin-top:16px;">
+
+    <div class="final-message">
+      <p class="f-line">May this year bring you endless happiness, exciting adventures, beautiful memories, and countless reasons to smile.</p>
+      <div class="f-divider"></div>
+      <p class="f-line">You are going to do wonderful things in life. Keep believing in yourself, keep moving forward, and never stop chasing what makes you happy.</p>
+      <div class="f-divider"></div>
+      <p class="f-line">Cherish every moment, embrace every opportunity, and never regret the decisions that shape your journey.</p>
+      <div class="f-divider"></div>
+      <p class="f-line" style="font-size:1.12rem;">Have an amazing birthday, Anuja.</p>
+    </div>
+
+    <div id="songControls" style="margin-top:14px;">
       <button class="song-btn" id="playSongBtn" onclick="playSong()" style="display:none;">🎵 Play Birthday Song</button>
       <button class="song-btn" id="replaySongBtn" onclick="replaySong()" style="display:none;">🔁 Replay Song</button>
     </div>
-    <button class="btn" style="margin-top:16px;" onclick="launchConfetti()">🎉 Celebrate!</button>
+    <button class="btn" style="margin-top:14px;" onclick="launchConfetti()">🎉 Celebrate!</button>
   </div>
 </div>
 
@@ -1042,8 +1194,6 @@ function flipAlbum(pageNum) {
 }
 
 /* ══ MEMORY JAR — no-repeat shuffle ══ */
-/* FIXED: Added "Our first kiss" and "Just You", removed duplicate from original,
-   fixed missing closing quote on "The way you care about people" */
 const notesSource = [
   "Your smile",
   "Your kindness",
@@ -1116,7 +1266,7 @@ function popNote(e) {
 
 /* ══ CONFETTI ══ */
 function launchConfetti() {
-  const colors = ['#c9a84c','#4a6741','#e8d5c4','#8b3a3a','#d4b088','#a8c898','#f0d880'];
+  const colors = ['#b58a3f','#56683f','#e3cbb3','#7c3b34','#d9b876','#93a37c','#ecd9a8'];
   for (let i = 0; i < 80; i++) {
     const c = document.createElement('div');
     c.className = 'confetti-piece';
